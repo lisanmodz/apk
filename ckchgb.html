@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Store Control Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #0a0a0a;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+    }
+    .panel {
+      background: #111;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 0 20px rgba(0, 255, 128, 0.2);
+    }
+    input, textarea {
+      background: #222;
+      color: white;
+      border: 1px solid #333;
+      border-radius: 0.5rem;
+      padding: 0.5rem;
+      width: 100%;
+    }
+    .btn {
+      background: linear-gradient(90deg, #00ff88, #00ccff);
+      color: black;
+      font-weight: bold;
+      border-radius: 0.75rem;
+      transition: all 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="text-center py-6 border-b border-gray-800">
+    <h1 class="text-3xl font-bold text-green-400">🛠️ Control Panel</h1>
+    <p class="text-gray-400">Manage your APK App Store</p>
+  </header>
+
+  <main class="p-6 flex justify-center">
+    <div class="panel w-full max-w-xl">
+      <h2 class="text-xl mb-4 font-semibold text-green-300">Add New App</h2>
+      
+      <form id="appForm">
+        <label>App Name</label>
+        <input type="text" id="appName" required>
+
+        <label class="block mt-3">Version</label>
+        <input type="text" id="appVersion" required>
+
+        <label class="block mt-3">Size (MB)</label>
+        <input type="text" id="appSize" required>
+
+        <label class="block mt-3">Image URL</label>
+        <input type="text" id="appImage" placeholder="https://...">
+
+        <label class="block mt-3">Description</label>
+        <textarea id="appDesc" rows="3"></textarea>
+
+        <button type="submit" class="btn w-full mt-4 py-2">Add App</button>
+      </form>
+
+      <div id="appList" class="mt-6">
+        <h3 class="text-lg mb-2 text-green-300">📦 Uploaded Apps</h3>
+        <ul id="listContainer" class="text-gray-400 space-y-2"></ul>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('appForm');
+    const list = document.getElementById('listContainer');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('appName').value;
+      const version = document.getElementById('appVersion').value;
+      const size = document.getElementById('appSize').value;
+      const img = document.getElementById('appImage').value;
+      
+      const item = document.createElement('li');
+      item.innerHTML = `
+        <div class="flex items-center justify-between bg-gray-800 p-2 rounded-md">
+          <div>
+            <strong>${name}</strong> - v${version} (${size}MB)
+          </div>
+          <button class="text-red-400 hover:text-red-600" onclick="this.parentElement.parentElement.remove()">🗑️</button>
+        </div>
+      `;
+      list.appendChild(item);
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
